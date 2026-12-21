@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,34 +13,113 @@
 </head>
 <body>
   <main class="shell">
-    <header class="topbar"><a class="brand" href="/" aria-label="Secret Santa home"><span class="brand-mark">✳</span> little traditions</a><span class="top-note">A little mystery. A lot of joy.</span></header>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Secret Santa home">
+        <span class="brand-mark">✳</span> little traditions
+      </a>
+      <span class="top-note">A little mystery. A lot of joy.</span>
+    </header>
+
     <section class="hero">
       <div class="eyebrow"><span></span> THE HOLIDAY EXCHANGE</div>
       <h1>Let the <em>magic</em><br>begin.</h1>
-      <p class="intro">Gather your people, add their details, and let us make the Secret Santa draw. Everyone gets one person. Nobody gets themselves.</p>
-      <div class="hero-art" aria-hidden="true"><span class="star star-one">✳</span><span class="gift gift-one">🎁</span><span class="star star-two">✧</span><span class="gift gift-two">🎄</span><span class="orbit"></span></div>
+      <p class="intro">
+        Gather your people, add their details, and let us make the Secret Santa draw.
+        Everyone gets one person. Nobody gets themselves.
+      </p>
+      <div class="hero-art" aria-hidden="true">
+        <span class="star star-one">✳</span>
+        <span class="gift gift-one">🎁</span>
+        <span class="star star-two">✧</span>
+        <span class="gift gift-two">🎄</span>
+        <span class="orbit"></span>
+      </div>
     </section>
 
     <section class="panel" aria-labelledby="participants-heading">
-      <div class="section-heading"><div><div class="step">01 / THE GROUP</div><h2 id="participants-heading">Who's in?</h2></div><span class="count" id="count">0 people</span></div>
-      <p class="section-copy">Add each participant's first name and email. We'll send each person their match privately.</p>
-      <div class="participant-list" id="participant-list">
-        <div class="participant-row"><label class="sr-only">First name</label><input name="name" autocomplete="given-name" placeholder="First name" maxlength="60" required><label class="sr-only">Email address</label><input name="email" type="email" autocomplete="email" placeholder="Email address" maxlength="254" required><button class="remove" type="button" aria-label="Remove participant" disabled>×</button></div>
-        <div class="participant-row"><label class="sr-only">First name</label><input name="name" autocomplete="given-name" placeholder="First name" maxlength="60" required><label class="sr-only">Email address</label><input name="email" type="email" autocomplete="email" placeholder="Email address" maxlength="254" required><button class="remove" type="button" aria-label="Remove participant">×</button></div>
+      <div class="section-heading">
+        <div>
+          <div class="step">01 / THE GROUP</div>
+          <h2 id="participants-heading">Who's in?</h2>
+        </div>
+        <span class="count" id="count">0 people</span>
       </div>
-      <button class="add-button" id="add-person" type="button"><span>＋</span> Add another person</button>
+
+      <p class="section-copy">
+        Add each participant's first name and email address.
+        Email is only used if you choose to send matches.
+      </p>
+
+      <div class="participant-list" id="participant-list">
+        <div class="participant-row">
+          <label class="sr-only">First name</label>
+          <input name="name" autocomplete="given-name" placeholder="First name" maxlength="60" required>
+          <label class="sr-only">Email address</label>
+          <input name="email" type="email" autocomplete="email" placeholder="Email address" maxlength="254" required>
+          <button class="remove" type="button" aria-label="Remove participant" disabled>×</button>
+        </div>
+
+        <div class="participant-row">
+          <label class="sr-only">First name</label>
+          <input name="name" autocomplete="given-name" placeholder="First name" maxlength="60" required>
+          <label class="sr-only">Email address</label>
+          <input name="email" type="email" autocomplete="email" placeholder="Email address" maxlength="254" required>
+          <button class="remove" type="button" aria-label="Remove participant">×</button>
+        </div>
+      </div>
+
+      <button class="add-button" id="add-person" type="button">
+        <span>＋</span> Add another person
+      </button>
 
       <div class="rule"></div>
-      <div class="section-heading admin-heading"><div><div class="step">02 / THE ORGANISER</div><h2>Where should the list go?</h2></div><span class="admin-icon">✉</span></div>
-      <p class="section-copy">The admin receives a PDF with every giver and their assigned recipient. Keep this confidential.</p>
-      <label class="field-label" for="admin-email">Admin email address</label>
-      <input class="admin-input" id="admin-email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="254">
-      <div class="privacy-note"><span>🔒</span><span>Assignments are emailed privately. The full list is only sent to the admin address above. This draw isn't saved on the website.</span></div>
-      <button class="draw-button" id="draw-button" type="button"><span class="button-label">Make the draw</span><span class="button-arrow">↗</span></button>
+
+      <div class="section-heading admin-heading">
+        <div>
+          <div class="step">02 / EMAIL OPTIONS</div>
+          <h2>How should matches be shared?</h2>
+        </div>
+        <span class="admin-icon">✉</span>
+      </div>
+
+      <p class="section-copy">
+        By default, no emails are sent.
+        The complete draw PDF will download to your device for the organiser.
+      </p>
+
+      <label class="email-option" for="send-emails">
+        <input id="send-emails" type="checkbox">
+        <span>
+          <strong>Optionally email each participant their match</strong>
+          <small>
+            Requires Resend email configuration in Netlify.
+            Leave unchecked to generate only the admin PDF.
+          </small>
+        </span>
+      </label>
+
+      <div class="privacy-note">
+        <span>🔒</span>
+        <span>
+          The complete assignment list is generated for the admin PDF
+          and is not stored on the website. Keep the downloaded PDF confidential.
+        </span>
+      </div>
+
+      <button class="draw-button" id="draw-button" type="button">
+        <span class="button-label">Make the draw & download PDF</span>
+        <span class="button-arrow">↗</span>
+      </button>
+
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </section>
-    <footer><span>MADE FOR GOOD COMPANY</span><span>✳ &nbsp; KEEP THE SURPRISE</span></footer>
+
+    <footer>
+      <span>MADE FOR GOOD COMPANY</span>
+      <span>✳ &nbsp; KEEP THE SURPRISE</span>
+    </footer>
   </main>
+
   <script src="/app.js" defer></script>
 </body>
 </html>
