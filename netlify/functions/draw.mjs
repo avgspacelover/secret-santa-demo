@@ -59,7 +59,7 @@ async function sendEmail({ apiKey, from, to, subject, html, attachments }) {
 
 export default async (request) => {
   if (request.method !== 'POST') return json(405, { error: 'Method not allowed.' });
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.SECRET_KEY;
   const from = process.env.FROM_EMAIL;
   if (!apiKey || !from) return json(500, { error: 'Email is not configured. Set RESEND_API_KEY and FROM_EMAIL in Netlify environment variables.' });
 
