@@ -1,20 +1,35 @@
+
 # Secret Santa — Netlify app
 
-A small Secret Santa draw app. Add participant first names and email addresses, enter the organiser's email, and make the draw. Each participant receives only their own match. The organiser receives a PDF of all assignments.
+A small Secret Santa draw app. Add participant first names and email addresses, then generate a confidential admin PDF that downloads directly in the browser. Participant emails are optional and disabled by default.
 
 ## Requirements
 
 - Node.js 20 or newer
 - A Netlify account
-- A Resend account and a verified sending domain/address
 
-## Configure email
+## Default mode: PDF only
+
+No email provider or environment variables are needed.
+
+Leave **Optionally email each participant their match** unchecked, then make the draw.
+
+The admin PDF downloads directly to the organiser's device.
+
+## Optional participant email delivery
+
+If you want to enable participant emails, configure Resend:
 
 1. Create a Resend account at https://resend.com and verify a domain you control.
-2. In Netlify, open **Site configuration → Environment variables** and add:
+2. In Netlify, open **Project configuration → Environment variables** and add:
    - `RESEND_API_KEY`: your Resend API key
    - `FROM_EMAIL`: a sender using your verified domain, for example `Secret Santa <santa@example.com>`
-3. Never put the API key in `app.js` or any other browser-side file.
+3. Redeploy the site.
+4. Enable the email checkbox before making a draw.
+
+Never put the API key in `app.js` or any other browser-side file.
+
+The admin PDF downloads whether or not optional participant email delivery is enabled.
 
 ## Run locally
 
@@ -23,14 +38,12 @@ npm install
 npx netlify dev
 ```
 
-For local email testing, create a `.env` file using `.env.example` and enter your own values. Do not commit `.env`.
-
 ## Deploy
 
-1. Push this folder to a Git repository.
-2. In Netlify, choose **Add new site → Import an existing project** and connect the repository.
+1. Push this folder to your Git repository.
+2. In Netlify, connect the repository.
 3. Netlify detects `netlify.toml`. The publish directory is the project root and the serverless function is in `netlify/functions`.
-4. Add the two environment variables above, then deploy.
+4. No environment variables are required for PDF-only use.
 
 ## Draw behaviour and privacy
 
@@ -38,9 +51,7 @@ For local email testing, create a `.env` file using `.env.example` and enter you
 - Every participant gives to exactly one other participant and receives from exactly one participant.
 - Nobody is assigned themselves. The draw uses a cryptographically random single-cycle permutation.
 - Participant email addresses must be unique.
-- The draw is generated in the Netlify function and is not stored in a database. The full assignment list is sent only to the admin email as a PDF.
-- Participant emails are sent individually. If an email provider request fails, the page reports the number of failed participant deliveries. The app does not save or expose the assignment list for a retry; make a fresh draw only if you are comfortable notifying everyone of new matches.
-
-## Important
-
-A successful email API response means Resend accepted the message; it does not guarantee inbox delivery. Check Resend's logs for bounces or delivery issues. The admin PDF is confidential and should not be shared with the group.
+- The draw is generated in the Netlify function and is not stored in a database.
+- By default, no emails are sent. The admin PDF is returned as a downloadable file.
+- Optional participant emails use Resend only when the organiser explicitly enables the checkbox and configures the required environment variables.
+- The admin PDF is confidential and should not be shared with the group.
