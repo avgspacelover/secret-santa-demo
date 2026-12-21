@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#17251f" />
+  <title>Secret Santa — Make the draw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="/" aria-label="Secret Santa home"><span class="brand-mark">✳</span> little traditions</a><span class="top-note">A little mystery. A lot of joy.</span></header>
+    <section class="hero">
+      <div class="eyebrow"><span></span> THE HOLIDAY EXCHANGE</div>
+      <h1>Let the <em>magic</em><br>begin.</h1>
+      <p class="intro">Gather your people, add their details, and let us make the Secret Santa draw. Everyone gets one person. Nobody gets themselves.</p>
+      <div class="hero-art" aria-hidden="true"><span class="star star-one">✳</span><span class="gift gift-one">🎁</span><span class="star star-two">✧</span><span class="gift gift-two">🎄</span><span class="orbit"></span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="participants-heading">
+      <div class="section-heading"><div><div class="step">01 / THE GROUP</div><h2 id="participants-heading">Who's in?</h2></div><span class="count" id="count">0 people</span></div>
+      <p class="section-copy">Add each participant's first name and email. We'll send each person their match privately.</p>
+      <div class="participant-list" id="participant-list">
+        <div class="participant-row"><label class="sr-only">First name</label><input name="name" autocomplete="given-name" placeholder="First name" maxlength="60" required><label class="sr-only">Email address</label><input name="email" type="email" autocomplete="email" placeholder="Email address" maxlength="254" required><button class="remove" type="button" aria-label="Remove participant" disabled>×</button></div>
+        <div class="participant-row"><label class="sr-only">First name</label><input name="name" autocomplete="given-name" placeholder="First name" maxlength="60" required><label class="sr-only">Email address</label><input name="email" type="email" autocomplete="email" placeholder="Email address" maxlength="254" required><button class="remove" type="button" aria-label="Remove participant">×</button></div>
+      </div>
+      <button class="add-button" id="add-person" type="button"><span>＋</span> Add another person</button>
+
+      <div class="rule"></div>
+      <div class="section-heading admin-heading"><div><div class="step">02 / THE ORGANISER</div><h2>Where should the list go?</h2></div><span class="admin-icon">✉</span></div>
+      <p class="section-copy">The admin receives a PDF with every giver and their assigned recipient. Keep this confidential.</p>
+      <label class="field-label" for="admin-email">Admin email address</label>
+      <input class="admin-input" id="admin-email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="254">
+      <div class="privacy-note"><span>🔒</span><span>Assignments are emailed privately. The full list is only sent to the admin address above. This draw isn't saved on the website.</span></div>
+      <button class="draw-button" id="draw-button" type="button"><span class="button-label">Make the draw</span><span class="button-arrow">↗</span></button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+    <footer><span>MADE FOR GOOD COMPANY</span><span>✳ &nbsp; KEEP THE SURPRISE</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
