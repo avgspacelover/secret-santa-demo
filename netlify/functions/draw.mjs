@@ -153,7 +153,7 @@ export default async (request) => {
     return json(405, { error: 'Method not allowed.' });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.SECRET_KEY;
   const from = process.env.FROM_EMAIL;
 
   if (!apiKey || !from) {
